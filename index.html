@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ismeretterjesztő oldal - [A személy neve]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Itt kezdődik a kinézet (CSS) */
+        body {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            font-family: 'Cinzel', serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #2c2c2c;
+            padding: 40px;
+            border-radius: 4px;
+            border: 2px solid #c5b358;
+            box-shadow: 0 0 25px rgba(200, 180, 90, 0.1);
+        }
+
+        h1, h2 {
+            color: #c5b358;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            letter-spacing: 2px;
+            border-bottom: none;
+        }
+        
+        h2 {
+            border-bottom: 1px solid #c5b358;
+            padding-bottom: 15px;
+            margin-top: 40px;
+        }
+
+        .profile-pic {
+            display: block;
+            margin: 30px auto;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px double #c5b358;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .gallery-img {
+            width: 250px;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid #c5b358;
+            border-radius: 4px;
+            margin: 10px;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer; /* Változik a kurzor, jelezve, hogy kattintható */
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(200, 180, 90, 0.3);
+        }
+        
+        ul {
+            list-style-type: square;
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        /* === MODAL (FELUGRÓ ABLAK) STÍLUSAI KEZDŐDNEK === */
+        
+        .modal {
+            display: none; /* Alapból rejtett */
+            position: fixed; /* A látható ablakhoz igazodik, és görgetéskor is ott marad */
+            z-index: 100; /* Minden más felett jelenik meg */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9); /* Fekete háttér átlátszósággal */
+            overflow: auto; /* Engedélyezi a görgetést, ha a kép túl nagy */
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 85%;
+            max-height: 85%;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #c5b358;
+            text-decoration: none;
+        }
+        
+        /* Animáció */
+        .modal-content {  
+            animation-name: zoom;
+            animation-duration: 0.4s;
+        }
+
+        @keyframes zoom {
+            from {transform: translate(-50%, -50%) scale(0)} 
+            to {transform: translate(-50%, -50%) scale(1)}
+        }
+
+        /* === MODAL STÍLUSAI VÉGE === */
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Leonardo da Vinci</h1>
+
+        <img src="leonardo-da-vinci.jpg" alt="Leonardo da Vinci portréja" class="profile-pic">
+
+        <h2>Életútja</h2>
+        <p>
+            Leonardo di ser Piero da Vinci (1452. április 15. – 1519. május 2.) itáliai polihisztor.
+        </p>
+
+        <h2>Tények és titkok</h2>
+        <ul>
+            <li>Balkezes volt, és híresen tükörírással írta a jegyzeteit.</li>
+            <li>Több ezer oldalas jegyzetfüzetet hagyott hátra.</li>
+        </ul>
+
+        <h2>Galéria</h2>
+        <div class="gallery">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" alt="Mona Lisa" class="gallery-img" onclick="openModal(this)">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg/1280px-Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg" alt="Az utolsó vacsora" class="gallery-img" onclick="openModal(this)">
+            <img src="GettyImages-1035036148-ad1681e-e1555580306548.jpg" alt="Vitruviuszi tanulmány" class="gallery-img" onclick="openModal(this)">
+        </div>
+
+    </div>
+
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+    // === JAVASCRIPT A MŰKÖDÉSHEZ ===
+
+    // Elmentjük a szükséges elemeket változókba
+    var modal = document.getElementById('myModal');
+    var modalImg = document.getElementById('modalImg');
+
+    // Ez a funkció nyitja meg a modalt
+    function openModal(imgElement) {
+        modal.style.display = "block"; // Láthatóvá teszi a modalt
+        modalImg.src = imgElement.src; // A nagy kép forrása a rákattintott kis kép forrása lesz
+    }
+
+    // Ez a funkció zárja be a modalt
+    function closeModal() {
+        modal.style.display = "none"; // Elrejti a modalt
+    }
+    
+    // Bezárja a modalt akkor is, ha a felhasználó a sötét háttérre kattint
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+    </script>
+
+</body>
+</html>
